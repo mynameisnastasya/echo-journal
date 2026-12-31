@@ -1,0 +1,35 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+const js = html.match(/<script>([\s\S]+)<\/script>/)[1];
+new Function(js);
+const context = vm.createContext({});
+vm.runInContext(js.split('function empty()')[0] + '\nglobalThis.exposed={prompts,dateKey,promptFor,promptIndex,nextAnniversary,lastAnswers,isUnlocked,dateFromKey};', context);
+const a = context.exposed;
+assert.equal(a.prompts.length, 30);
+assert.equal(new Set(a.prompts.map(x => x[1])).size, 30);
+for(let m=1;m<=12;m++)for(let d=1;d<=new Date(Date.UTC(2027,m,0)).getUTCDate();d++){
+  const k='-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+  assert.equal(a.promptFor('2027'+k),a.promptFor('2028'+k));
+}
+assert.equal(a.nextAnniversary('2028-02-29'),'2032-02-29');
+assert.equal(a.nextAnniversary('2096-02-29'),'2104-02-29');
+assert.equal(a.nextAnniversary('2026-12-31'),'2027-12-31');
+const old={date:'2026-01-01',text:'old'};
+const entries={'2026-01-01':old,'2027-01-01':{date:'2027-01-01',text:'new'}};
+assert.equal(a.isUnlocked(old,entries,'2026-12-31'),false);
+assert.equal(a.isUnlocked(old,entries,'2027-01-01'),true);
+assert.equal(a.isUnlocked(old,entries,'2028-01-01'),false);
+assert.equal(a.isUnlocked(old,{...entries,'2028-01-01':{date:'2028-01-01',text:'third'}},'2028-01-01'),true);
+assert.equal(a.isUnlocked(old,{...entries,'2028-01-01':{date:'2028-01-01',text:'  '}},'2028-01-01'),false);
+assert.equal(a.isUnlocked(old,{'2026-01-01':old,'2027-01-02':{date:'2027-01-02'}},'2027-01-02'),false);
+assert.equal(a.lastAnswers('2027-01-01',entries)[0],old);
+const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
+assert.equal(ids.length,new Set(ids).size,'Duplicate DOM ids');
+for(const match of js.matchAll(/\$\('([^']+)'\)/g))assert.ok(ids.includes(match[1]),`Missing DOM id ${match[1]}`);
+assert.doesNotMatch(html,/\bhttps?:\/\//,'External URL in self-contained prototype');
+assert.match(html,/\[hidden\]\{display:none!important\}/,'Ensure native hidden attribute is not overridden by display:flex/grid');
+console.log('PASS: JavaScript syntax, 30 original questions, 365 stable dates across leap years, leap-day recurrence, locked/revealed historical answers, DOM id integrity, standalone resources and hidden controls. Browser QA and real microphone testing remain manual.');
