@@ -1,0 +1,37 @@
+{
+  "note": "Synthetic data and a public test passphrase. Written once by format version 1: never regenerate to make a test pass.",
+  "passphrase": "synthetic fixture passphrase, not a secret",
+  "entries": [
+    {
+      "date": "2027-01-01",
+      "status": "sealed",
+      "question": "Какой маленький момент сегодня сделал меня собой?",
+      "text": "Вымышленный ответ 2027.\n  Вторая строка — с отступом ✨"
+    },
+    {
+      "date": "2027-02-28",
+      "status": "skipped",
+      "question": "Синтетический вопрос 28 февраля?"
+    },
+    {
+      "date": "2028-01-01",
+      "status": "sealed",
+      "question": "Какой маленький момент сегодня сделал меня собой?",
+      "text": "Вымышленный ответ 2028."
+    },
+    {
+      "date": "2028-02-29",
+      "status": "sealed",
+      "question": "Синтетический вопрос 29 февраля?",
+      "text": "Synthetic leap-day answer",
+      "audioId": "mock-clip-1"
+    },
+    {
+      "date": "2028-03-01",
+      "status": "draft",
+      "question": "Синтетический вопрос 1 марта?",
+      "text": "Synthetic draft"
+    }
+  ],
+  "backup": "{\"format\":\"echo-backup-poc\",\"version\":1,\"kdf\":{\"name\":\"scrypt\",\"N\":131072,\"r\":8,\"p\":1,\"salt\":\"3H0hQNOttK5cbPHFmCDzBw\"},\"cipher\":{\"name\":\"AES-256-GCM\",\"nonce\":\"ild-MMIdouO5vE9m\"},\"ciphertext\":\"QPS8oDrbMtcW_WTgzeBSzdwJ0LxSCx7tcQgHpfCVKQZB4hNR8DdPlsJLC_bMn_kOLKw6YSuYiRFva8TQYAYpMh1uKUwkHYdELbyCF6qvQV6Y3PvI18Gi-zGx9QhcBh7nzkwqmi0Zmjxhx9oDlfKA48sbOvSS2tTC7kh4Sk_hk87dOr2Z0WRpfNIk10KwaP1NXn06OgROF4uetwsrRa2oME6XJH194BmZ5yN6_QEl8nFNnP8T_gh6ZvGhoUfhUcGGt9HTr39DaawrXY56DeaCE1OVvSWSFXjia1PGP1K4FrHCSDMB2BFkE0e9boSKbXQKhe8rQCRs80lvlu8y-7eSqdpzjw83Cty_6DAXGMxPYobIfHA5iNTXrON8fj3-jDtHqcwuJxS9LJNB--59zWCB2WjJi422szlghndVbUAhHe5zYSLEnR3oqWFp_PY_cpM08k01VoJouCUMaavE5cUUmp8bgrIIvHktkXudLVqHfKidJF0Lcv8j0Xl-zGRccLOy8Y5Zz6vHE1TvjNuJ5TFS0FAMVAQOHjSQ8OfLo9_z0sm9DwPFTHOmml7HGQcSY3fL4Xv7eKvUtQTPLKu6-YZL8yLarGY-_0NRTWtiTjGTzQ6TW1gAGXYjrI1MqKJDxsoSITt4UaopdSPuSakN-0RhdN6km9G-CUr_M3_h1xAYw2DQhH9qcFxez_yDGucQh-iHXbQMuMihK88w0n5Sw0TPMSp0TcsC-xMEhmxmFFBDbkTWor88EDePWQ9vlJ_HSDmu2EDW_XArtDx_3KoW0uJ4efNUGeHA4Dbj_xOL-DpnxA7hwBYkczg6tFOYpEekz3x-qvbsBeBJHl8nh6CXSQACBfGX4ivHE_hVt7y28eekQJzppIovXX4tovp2M4RvhdgN1_IyImVJToeon-cTwgKzov-qiAumV3iD3o_S1JDMIbotyMW5SblCAYpt2ZLeDnifeDv-qN4aKEfn4eVJdwK7Yr9YcNpUokbUEnxyAaycshFwE4EYsW7wgf9VTo8WHpnIZUdzsMEeRpFbV7pmoFh2JtggR6kR1cqkswgRO5IxF7SUAcTIfvhK95qPE6Be1d8-m5jjHSqS-lFs9lA8HhozAjyJr8OdqbgtRvlQ30TGV3j2hNqQ1YDabxHWXziOL07uo0t42boRlMR_5PvfZDbWfnCWNrfvbW31AtGx2YJWlrQWE14pq5b3OLtOZQjrSrQpQiJb\"}"
+}
