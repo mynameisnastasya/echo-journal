@@ -21,7 +21,7 @@ What the demo does with input, on any address including localhost:
 - **Answers** live in the memory of the open tab. A reload or closing the tab erases them. The page does not read or write `localStorage`, `sessionStorage`, IndexedDB, cookies or caches.
 - **Records of the first prototype version** may still be in a visitor's browser under `echo-journal.prototype.v1`. The page never reads, changes, exports or deletes them, and Settings says so.
 - **Voice** is a disabled button with an explanation. There is no recording code and no microphone request.
-- **Network:** the page loads itself and `questions.js`. A Content Security Policy in the page blocks requests, form submissions and outside resources.
+- **Network:** the page loads itself, `questions.js` and `art.js`. A Content Security Policy in the page blocks requests, form submissions and outside resources.
 - **Download** in Settings saves the answers of this tab to a plain JSON file, only when the visitor presses the button.
 - **Returning after a year** is shown in the "Пример" section with two fictional answers.
 
@@ -32,6 +32,12 @@ What the demo does with input, on any address including localhost:
 - The original 30 questions are unchanged and keep their first dates, 01-01 to 01-30. Before this version they repeated in a 30-day cycle across the rest of the year.
 - The first answer on a date pins its question, so an anniversary never compares answers to two different questions. This rule and the old 30-day cycle live in `lib/question-history.mjs` as pure functions with tests, for a future local repository. The demo keeps no history and does not use them.
 - Do not move ids or change the meaning of a published question. `tests/questions.test.mjs` checks ids, uniqueness, the frozen original 30 and leap-day behaviour.
+
+## Art catalog
+
+`prototype/art.js` holds the first art issue: seven drawings for January 1–7, keyed by `MM-DD` like the questions. January 1 keeps the original "Тишина" from the page; January 2–7 are new SVG drawings made for this project. **This is one week, not 366 illustrations.** Every other date, February 29 included, shows "Тишина", and the page says so.
+
+The "Пример" section has a small gallery of the week. It shows drawings only: no future questions, no answers, and no change to the date or the calendar. Direction, rules and the criteria for growing to 366 are in `docs/ART-SERIES.md`.
 
 ## Product stages
 

@@ -9,6 +9,7 @@ new Function(js);
 const context = vm.createContext({});
 vm.runInContext(fs.readFileSync(path.join(__dirname, 'questions.js'), 'utf8'), context);
 assert.ok(html.indexOf('<script src="./questions.js"></script>') < html.indexOf("'use strict'"), 'Catalog must load before the app script');
+assert.ok(html.indexOf('<script src="./art.js"></script>') < html.indexOf("'use strict'") && html.includes('<script src="./art.js"></script>'), 'Art must load before the app script');
 vm.runInContext(js.split('function empty()')[0] + '\nglobalThis.exposed={CATALOG,dateKey,promptFor,nextAnniversary,lastAnswers,isUnlocked,dateFromKey};', context);
 const a = context.exposed;
 assert.equal(a.CATALOG.length, 366);
@@ -40,7 +41,7 @@ assert.match(html,/class="demo-bar"[\s\S]+?Пиши только вымышле�
 // The public demo may not touch browser storage, the microphone or the network, not even read-only.
 for(const api of ['localStorage','sessionStorage','indexedDB','openDatabase','document.cookie','cookieStore','caches','serviceWorker','navigator.storage','showSaveFilePicker',
   'mediaDevices','getUserMedia','MediaRecorder','AudioContext','SpeechRecognition','fetch(','XMLHttpRequest','WebSocket','EventSource','sendBeacon','RTCPeerConnection','import(','<audio','<iframe'])
-  for(const [name,source] of [['index.html',html],['questions.js',fs.readFileSync(path.join(__dirname,'questions.js'),'utf8')]])
+  for(const [name,source] of [['index.html',html],...['questions.js','art.js'].map(f=>[f,fs.readFileSync(path.join(__dirname,f),'utf8')])])
     assert.ok(!source.includes(api),`${name} must not use ${api}`);
 assert.match(html,/http-equiv="Content-Security-Policy" content="default-src 'none';[^"]*connect-src 'none'/);
 assert.match(html,/<button class="rec" type="button" disabled aria-describedby="voiceNote">/,'Voice stays visibly unavailable in the demo');
